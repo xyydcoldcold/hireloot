@@ -498,7 +498,16 @@
     $('#today-exp').textContent = t('today.exp', { n: gained });
   }
 
+  function renderIslands() {
+    const el = $('#island-map');
+    if (!el || !window.HirelootIslands) return;
+    const counts = {};
+    state.tasks.forEach((tk) => { if (tk.doneDate) counts[tk.doneDate] = (counts[tk.doneDate] || 0) + 1; });
+    window.HirelootIslands.render(el, { t, sprite }, counts, ymd());
+  }
+
   function renderHistory() {
+    renderIslands();
     const done = state.tasks.filter((t) => t.doneDate);
     const counts = {};
     CATEGORY_KEYS.forEach((k) => (counts[k] = 0));
@@ -775,6 +784,16 @@
   // 跨过午夜自动刷新“今天”
   let currentDay = ymd();
   setInterval(() => { if (ymd() !== currentDay) { currentDay = ymd(); renderAll(); } }, 60000);
+
+  // 窗口宽度变了，群岛地图能放下的周数也跟着变
+  let islandTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(islandTimer);
+    islandTimer = setTimeout(() => {
+      const el = $('#island-map'), box = document.querySelector('.content');
+      if (el && box && el.dataset.lastWidth !== String(box.clientWidth)) { el.dataset.lastWidth = box.clientWidth; renderIslands(); }
+    }, 150);
+  });
 
   // 初始化
   document.querySelectorAll('[data-icon]').forEach((el) => { el.outerHTML = icon(el.dataset.icon, +(el.dataset.px || 2)); });

@@ -25,3 +25,8 @@ PID=$!
 sleep 8
 screencapture -x "$OUT/mac-zh-calendar.png"
 kill $PID || true
+"$APP/Contents/MacOS/Hireloot" -HLDemo YES -HLIslands YES -HLLang zh -HLTab log &
+PID=$!
+sleep 8
+screencapture -x "$OUT/mac-zh-islands.png"
+kill $PID || true

@@ -28,6 +28,20 @@ enum DemoSave {
                ("Pick up dry cleaning", "none", 0)]
         for (t, c, a) in pend { T(t, c, d(a), nil) }
         T(zh ? "更新 LinkedIn 简介" : "Refresh LinkedIn headline", "resume", d(5), d(4))
+        // -HLIslands YES: about eight months of history so the 冒险群岛 map has islands to show
+        if UserDefaults.standard.bool(forKey: "HLIslands") {
+            var seed = 7
+            func rnd() -> Double { seed = (seed * 16807) % 2147483647; return Double(seed) / 2147483647 }
+            let cats = ["project", "resume", "apply", "apply", "network", "prep", "prep", "none"]
+            for back in stride(from: 240, through: 1, by: -1) {
+                let dow = Calendar.current.component(.weekday, from: Calendar.current.date(byAdding: .day, value: -back, to: Date())!)
+                let ramp = back > 140 ? 0.25 : back > 90 ? 0.55 : back > 40 ? 0.8 : 1
+                var k = 0
+                if rnd() >= 0.22 + (dow == 1 || dow == 7 ? 0.25 : 0) + (1 - ramp) * 0.4 { k = max(1, Int((rnd() * rnd() * 9 * ramp + rnd() * 1.5).rounded())) }
+                if back <= 9 { k = max(k, 1 + Int(rnd() * 5)) }
+                for _ in 0..<k { T((zh ? "过去的任务 " : "Past quest ") + "\(id)", cats[Int(rnd() * Double(cats.count))], d(back), d(back)) }
+            }
+        }
 
         var s = SaveState()
         s.tasks = tasks
