@@ -255,7 +255,7 @@ struct IslandMapView: View {
                 HStack(alignment: .center) { PanelTitle(text: l.t("log.mapTitle")); Spacer(minLength: 10); stats(m, l) }
                 VStack(alignment: .leading, spacing: 12) { PanelTitle(text: l.t("log.mapTitle")); stats(m, l) }
             }
-            map(m, l).frame(height: mapHeight, alignment: .topLeading)
+            map(m, l).frame(maxWidth: .infinity, minHeight: mapHeight, maxHeight: mapHeight, alignment: .topLeading)
             legend(l)
         }
         .background(GeometryReader { g in Color.clear.onAppear { width = g.size.width }.onChange(of: g.size.width) { width = $0 } })
@@ -300,7 +300,7 @@ struct IslandMapView: View {
         }
         return HStack(alignment: .top, spacing: 8) {
             VStack(alignment: .leading, spacing: 0) {
-                Color.clear.frame(height: 24)
+                Color.clear.frame(width: 0, height: 24)  // width 0: Color.clear would otherwise grow and push the map right
                 ForEach(0..<7, id: \.self) { i in
                     Text(i < days.count ? days[i] : "").font(Theme.font(Theme.s)).foregroundStyle(Theme.muted)
                         .frame(height: Islands.cell)
