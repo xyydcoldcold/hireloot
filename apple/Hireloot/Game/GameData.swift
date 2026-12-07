@@ -57,6 +57,15 @@ struct GameData: Decodable {
         let heldKeys: [String: String]
         let boss: [String]
         let icons: [String: Icon]
+        let islands: IslandArt
+    }
+    /// Tiles for the 冒险群岛 map (islands.js ART).
+    struct IslandArt: Decodable {
+        let levels: [Int]
+        let pal: [String: String]
+        let tree: [String]
+        let palm: [String]
+        let chest: [String]
     }
 
     let rules: Rules

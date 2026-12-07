@@ -892,3 +892,48 @@ button.linkish:active { transform: none; box-shadow: none; }
 button.danger { background: #b8324a; }
 button.danger:hover { background: #d03c56; filter: none; }
 @media (max-width: 420px) { .dlg-btns button { flex: 1; } }
+
+/* ============ 冒险群岛（每天完成数的小岛地图，islands.js） ============ */
+.isl { --cs: 24px; }
+.isl-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.isl-stat { background: var(--deep); border: 3px solid var(--edge); padding: 6px 12px; font-size: var(--s); color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.isl-stat b { color: var(--ink); font-weight: normal; font-size: var(--m); }
+.isl-stat.hot b { color: var(--gold); }
+.isl-wrap { display: flex; gap: 8px; }
+.isl-days { display: grid; grid-template-rows: 21px repeat(7, var(--cs)); font-size: var(--s); color: var(--muted); line-height: var(--cs); padding-top: 3px; }
+.isl-days span:first-child { line-height: 21px; }
+.isl-main { min-width: 0; }
+.isl-months { position: relative; height: 18px; margin-bottom: 3px; font-size: var(--s); color: var(--muted); }
+.isl-months span { position: absolute; top: 0; line-height: 12px; white-space: nowrap; }
+.isl-board { position: relative; width: max-content; }
+.isl-frame { border: 3px solid var(--edge); box-shadow: 0 0 0 2px #3a4190, 4px 4px 0 2px rgba(0,0,0,.45); background: #1d3384; }
+.isl-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--cs)); grid-auto-columns: var(--cs); }
+.isl-grid .ic { width: var(--cs); height: var(--cs); position: relative; }
+.isl-grid svg, .lg-isl svg { display: block; }
+.isl-grid .ic.future::before { content: ""; position: absolute; inset: 0; background: rgba(7,6,26,.6); }
+.isl-grid .ic.today { z-index: 2; }
+.isl-grid .ic.today::after {
+  content: ""; position: absolute; inset: -4px; border: 4px solid var(--gold);
+  box-shadow: 0 0 0 2px var(--edge), inset 0 0 0 2px var(--edge); animation: isl-blink 1s steps(2) infinite;
+}
+@keyframes isl-blink { 50% { border-color: #fff4c2; } }
+.isl-tag {
+  position: absolute; background: var(--gold); color: var(--edge); font-size: var(--s); padding: 2px 8px;
+  border: 2px solid var(--edge); white-space: nowrap; box-shadow: 2px 2px 0 rgba(0,0,0,.45);
+}
+.isl-tag .arr { position: absolute; left: -10px; top: 50%; margin-top: -6px; width: 8px; height: 12px; background: var(--gold); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.isl-legend {
+  margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  background: var(--deep); border: 3px solid var(--edge); padding: 10px 14px;
+}
+.lg-step { display: flex; align-items: center; gap: 10px; }
+.lg-isl { display: grid; grid-template-columns: repeat(2, 24px); border: 2px solid var(--edge); }
+.lg-step small { display: flex; flex-direction: column; font-size: var(--s); color: var(--ink); line-height: 1.3; }
+.lg-step small em { font-style: normal; color: var(--muted); }
+.lg-arrow { color: var(--gold); font-size: 10px; }
+@media (max-width: 560px) {
+  .isl-stat { padding: 4px 8px; }
+  .isl-stat b { font-size: var(--s); }
+  .isl-legend { justify-content: flex-start; gap: 12px 16px; }
+  .lg-arrow { display: none; }
+}

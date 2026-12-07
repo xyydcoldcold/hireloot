@@ -38,7 +38,7 @@ You can't control when the offer comes. You can control showing up every day. Hi
 
 ![Armory](docs/en-armory.png)
 
-**5. Look back.** The Adventure Log files every finished quest by day, so on the slow weeks you can see how much you've actually done.
+**5. Look back.** The Adventure Log files every finished quest by day, so on the slow weeks you can see how much you've actually done. At the top, Quest Islands turns each day into a pixel tile: the more you finish, the more the sea grows into sandbars, meadows, forests and treasure islands.
 
 ![Boss fights](docs/en-boss.png)
 

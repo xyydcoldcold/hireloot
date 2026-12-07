@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Copies the web version's game data (weapons, sprites, icons, texts, rules) into
  * apple/Hireloot/Resources/GameData.json, so the native app and the web stay identical.
- * Run from the repo root after changing weapons.js, i18n.js or the tables at the top of app.js:
+ * Run from the repo root after changing weapons.js, i18n.js, islands.js (ART) or the tables at the top of app.js:
  *   node apple/tools/export-game-data.js
  */
 const fs = require('fs');
@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..', '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 
 const win = {};
-vm.runInNewContext(read('weapons.js') + '\n' + read('i18n.js'), { window: win });
+vm.runInNewContext(read('weapons.js') + '\n' + read('i18n.js') + '\n' + read('islands.js'), { window: win, Math, Date, Set });
 
 // app.js keeps its tables inside an IIFE; cut the two blocks out and evaluate them on their own.
 const app = read('app.js');
@@ -51,7 +51,8 @@ const out = {
     held: Object.fromEntries(Object.entries(art.HELD).map(([k, [top, rows]]) => [k, { top, rows }])),
     heldKeys: art.HELD_KEYS,
     boss: art.BOSS,
-    icons: art.ICONS
+    icons: art.ICONS,
+    islands: win.HirelootIslands.ART
   },
   strings: win.JQ_I18N
 };

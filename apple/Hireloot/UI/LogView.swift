@@ -11,6 +11,7 @@ struct LogView: View {
         let byDate = Dictionary(grouping: done, by: { $0.doneDate ?? "" })
         let dates = byDate.keys.sorted(by: >)
         VStack(alignment: .leading, spacing: 22) {
+            IslandMapView()
             VStack(alignment: .leading, spacing: 14) {
                 PanelTitle(text: l.t("log.title"))
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8)], spacing: 8) {

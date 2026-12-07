@@ -27,6 +27,8 @@ for lang in zh en; do
     shot "$lang-$tab" -HLDemo YES -HLLang $lang -HLTab $tab
   done
 done
+shot zh-islands -HLDemo YES -HLIslands YES -HLLang zh -HLTab log
+shot en-islands -HLDemo YES -HLIslands YES -HLLang en -HLTab log
 shot zh-picker -HLDemo YES -HLLang zh -HLTab boss -HLPicker YES
 shot zh-calendar -HLDemo YES -HLLang zh -HLTab boss -HLCalendar YES
 shot zh-card -HLDemo YES -HLLang zh -HLTab armory -HLView YES
