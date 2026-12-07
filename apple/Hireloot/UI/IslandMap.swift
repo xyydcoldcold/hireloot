@@ -300,7 +300,7 @@ struct IslandMapView: View {
         }
         return HStack(alignment: .top, spacing: 8) {
             VStack(alignment: .leading, spacing: 0) {
-                Color.clear.frame(height: 24)
+                Color.clear.frame(width: 0, height: 24)  // width 0: Color.clear would otherwise grow and push the map right
                 ForEach(0..<7, id: \.self) { i in
                     Text(i < days.count ? days[i] : "").font(Theme.font(Theme.s)).foregroundStyle(Theme.muted)
                         .frame(height: Islands.cell)
