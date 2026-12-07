@@ -255,7 +255,7 @@ struct IslandMapView: View {
                 HStack(alignment: .center) { PanelTitle(text: l.t("log.mapTitle")); Spacer(minLength: 10); stats(m, l) }
                 VStack(alignment: .leading, spacing: 12) { PanelTitle(text: l.t("log.mapTitle")); stats(m, l) }
             }
-            map(m, l).frame(height: mapHeight, alignment: .topLeading)
+            map(m, l).frame(maxWidth: .infinity, minHeight: mapHeight, maxHeight: mapHeight, alignment: .topLeading)
             legend(l)
         }
         .background(GeometryReader { g in Color.clear.onAppear { width = g.size.width }.onChange(of: g.size.width) { width = $0 } })
